@@ -19,14 +19,15 @@ export default async function handler(req, res) {
   const table = mode === 1 ? 'highscores_1p' : 'highscores_2p'
 
   // Server-side qualification check
+  const limit = mode === 1 ? 10 : 5
   const { data: existing } = await supabase
     .from(table)
     .select('score')
     .order('score', { ascending: false })
-    .limit(10)
+    .limit(limit)
 
   const qualifies =
-    !existing || existing.length < 10 || score > existing[existing.length - 1].score
+    !existing || existing.length < limit || score > existing[existing.length - 1].score
 
   if (!qualifies) {
     return res.json({ success: false, qualifies: false })

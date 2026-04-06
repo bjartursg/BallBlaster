@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     { data: today2p,    error: err4 },
   ] = await Promise.all([
     supabase.from('highscores_1p').select('username, score').order('score', { ascending: false }).limit(10),
-    supabase.from('highscores_2p').select('username, score').order('score', { ascending: false }).limit(10),
+    supabase.from('highscores_2p').select('username, score').order('score', { ascending: false }).limit(5),
     supabase.from('highscores_1p').select('username, score').gte('created_at', todayStr).order('score', { ascending: false }).limit(1),
     supabase.from('highscores_2p').select('username, score').gte('created_at', todayStr).order('score', { ascending: false }).limit(1),
   ])

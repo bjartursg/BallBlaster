@@ -482,7 +482,7 @@ export default function Home() {
           <div className="sidebar">
             <TodayBest today1p={scores.today1p} today2p={scores.today2p} />
             <Leaderboard title="1 PLAYER — TOP 10" entries={scores.scores1p} />
-            <Leaderboard title="2 PLAYER — TOP 10" entries={scores.scores2p} />
+            <Leaderboard title="2 PLAYER — TOP 5" entries={scores.scores2p} />
           </div>
         </div>
       </div>
