@@ -1,0 +1,262 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0a14;
+  color: #e0e0e0;
+  font-family: 'Courier New', Courier, monospace;
+  min-height: 100vh;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 40px;
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #4eff4e;
+  letter-spacing: 0.18em;
+  margin-bottom: 20px;
+  text-shadow: 0 0 24px rgba(78, 255, 78, 0.35);
+}
+
+/* ── Layout ─────────────────────────────────────────── */
+
+.game-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* ── Canvas wrapper ──────────────────────────────────── */
+
+.canvas-wrapper {
+  position: relative;
+  border: 2px solid #2a2a4a;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+canvas {
+  display: block;
+  background: #141414;
+}
+
+/* ── Overlays ────────────────────────────────────────── */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.overlay-box {
+  background: #14142a;
+  border: 2px solid #2e2e52;
+  border-radius: 10px;
+  padding: 40px 44px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 330px;
+}
+
+.overlay-box h2 {
+  font-size: 1.55rem;
+  letter-spacing: 0.1em;
+  color: #4eff4e;
+}
+
+.gameover-title { color: #dc3232 !important; }
+.qualify-title  { color: #ffd700 !important; }
+
+.stat-big {
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.stat-small {
+  font-size: 0.95rem;
+  color: #aaaaaa;
+}
+
+.controls-hint {
+  font-size: 0.82rem;
+  color: #777;
+  line-height: 1.8;
+}
+
+.msg-success {
+  font-size: 0.9rem;
+  color: #4eff4e;
+}
+
+.hint-small {
+  font-size: 0.78rem;
+  color: #555;
+}
+
+/* ── Buttons ─────────────────────────────────────────── */
+
+.btn {
+  padding: 11px 24px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: filter 0.15s;
+  width: 100%;
+  max-width: 230px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #32dc32;
+  color: #0a0a14;
+  font-weight: bold;
+}
+
+.btn-primary:hover:not(:disabled) { filter: brightness(1.15); }
+
+.btn-secondary {
+  background: #1e1e3a;
+  color: #c0c0e0;
+  border: 1px solid #3a3a6a;
+}
+
+.btn-secondary:hover:not(:disabled) { filter: brightness(1.2); }
+
+/* ── Username input ───────────────────────────────────── */
+
+.name-input {
+  width: 100%;
+  max-width: 290px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #0a0a14;
+  color: #e0e0e0;
+  border: 2px solid #3a3a6a;
+  border-radius: 5px;
+  outline: none;
+}
+
+.name-input:focus { border-color: #4eff4e; }
+
+.char-count {
+  font-size: 0.75rem;
+  color: #555;
+  align-self: flex-end;
+  margin-right: 2px;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+.modal-btns .btn {
+  width: auto;
+  flex: 1;
+  max-width: 140px;
+}
+
+/* ── Sidebar ─────────────────────────────────────────── */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 255px;
+  flex-shrink: 0;
+}
+
+.leaderboard {
+  background: #14142a;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.lb-title {
+  font-size: 0.78rem;
+  color: #4eff4e;
+  letter-spacing: 0.1em;
+  text-align: center;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #2a2a4a;
+}
+
+.lb-empty {
+  color: #444;
+  font-size: 0.82rem;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.lb-table th {
+  color: #555;
+  font-weight: normal;
+  padding: 3px 5px;
+  text-align: left;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.lb-table th:last-child { text-align: right; }
+
+.lb-table td {
+  padding: 5px 5px;
+  border-top: 1px solid #1c1c36;
+}
+
+.lb-rank {
+  color: #555;
+  width: 24px;
+}
+
+.lb-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #c8c8e0;
+}
+
+.lb-score {
+  text-align: right;
+  color: #4eff4e;
+  font-weight: bold;
+}
+
+.lb-gold td         { color: #ffd700; }
+.lb-gold .lb-score  { color: #ffd700; }
