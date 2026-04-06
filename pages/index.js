@@ -493,7 +493,7 @@ export default function Home() {
 function TodayBest({ today1p, today2p }) {
   return (
     <div className="leaderboard today-best">
-      <div className="lb-title">TODAY&apos;S BEST &mdash; RESETS 00:00 GMT</div>
+      <div className="lb-title">TODAY&apos;S BEST</div>
       <table className="lb-table">
         <thead>
           <tr>
