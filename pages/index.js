@@ -480,12 +480,42 @@ export default function Home() {
 
           {/* ── Leaderboard sidebar ── */}
           <div className="sidebar">
+            <TodayBest today1p={scores.today1p} today2p={scores.today2p} />
             <Leaderboard title="1 PLAYER — TOP 10" entries={scores.scores1p} />
             <Leaderboard title="2 PLAYER — TOP 10" entries={scores.scores2p} />
           </div>
         </div>
       </div>
     </>
+  )
+}
+
+function TodayBest({ today1p, today2p }) {
+  return (
+    <div className="leaderboard today-best">
+      <div className="lb-title">TODAY&apos;S BEST &mdash; RESETS 00:00 GMT</div>
+      <table className="lb-table">
+        <thead>
+          <tr>
+            <th>Mode</th>
+            <th>Name</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td className="lb-rank">1P</td>
+            <td className="lb-name">{today1p ? today1p.username : '—'}</td>
+            <td className="lb-score">{today1p ? today1p.score : '—'}</td>
+          </tr>
+          <tr>
+            <td className="lb-rank">2P</td>
+            <td className="lb-name">{today2p ? today2p.username : '—'}</td>
+            <td className="lb-score">{today2p ? today2p.score : '—'}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   )
 }
 

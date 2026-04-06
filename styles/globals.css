@@ -268,3 +268,12 @@ canvas {
 
 .lb-gold td         { color: #ffd700; }
 .lb-gold .lb-score  { color: #ffd700; }
+
+.today-best {
+  border-color: #3a3a1a;
+  background: #16160a;
+}
+
+.today-best .lb-title {
+  color: #ffd700;
+}
