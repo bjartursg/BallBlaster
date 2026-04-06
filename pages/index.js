@@ -375,13 +375,13 @@ export default function Home() {
     }
   }, [])
 
-  // R to return to menu from game-over screen
+  // R to instantly restart from game-over screen
   useEffect(() => {
     if (phase !== 'gameover' || showModal) return
-    const onKey = (e) => { if (e.code === 'KeyR') setPhase('menu') }
+    const onKey = (e) => { if (e.code === 'KeyR') startGame(gameMode) }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [phase, showModal])
+  }, [phase, showModal, gameMode, startGame])
 
   // ── JSX ────────────────────────────────────────────
   return (
@@ -393,6 +393,7 @@ export default function Home() {
 
       <div className="page">
         <h1 className="title">DODGE THE COLORED BALLS!</h1>
+        <p className="subtitle">Collect the tiny green balls &nbsp;·&nbsp; Have a Blast</p>
 
         <div className="game-layout">
           {/* ── Canvas + overlays ── */}
@@ -428,10 +429,13 @@ export default function Home() {
                   <p className="stat-big">Score: {finalScore}</p>
                   <p className="stat-small">Level: {finalLevel}</p>
                   {submitMsg && <p className="msg-success">{submitMsg}</p>}
-                  <button className="btn btn-primary" onClick={() => setPhase('menu')}>
+                  <button className="btn btn-primary" onClick={() => startGame(gameMode)}>
                     Play Again
                   </button>
-                  <p className="hint-small">or press R</p>
+                  <button className="btn btn-secondary" onClick={() => setPhase('menu')}>
+                    Main Menu
+                  </button>
+                  <p className="hint-small">or press R to play again</p>
                 </div>
               </div>
             )}
